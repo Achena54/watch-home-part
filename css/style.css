@@ -13,7 +13,7 @@
 }
 
 body {
-    background-color: aqua;
+    /* background-color: aqua; */
     font-family: "Inter", sans-serif;
 
 }
@@ -129,18 +129,18 @@ h3 {
 
 .common_button1 a {
     color: var(--white);
-
-    padding: 10px;
-    font-size: 20px;
+padding: 10px;
+    font-size: 10px;
     font-weight: 500;
     line-height: auto;
     text-transform: uppercase;
 }
+
 .common_button2 {
-    
+
     text-align: center;
-     border-radius: 5px;
-    
+    border-radius: 5px;
+
 }
 
 .common_button2 a {
@@ -152,12 +152,18 @@ h3 {
     color: var(--white);
     padding: 10px;
     border-radius: 8px;
-   
+
 }
 
 /* ----- navbar ----------- */
 .navbar {
     background-color: var(--white);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
 }
 
 nav {
@@ -165,6 +171,15 @@ nav {
     justify-content: space-between;
     align-items: center;
 
+}
+
+.nav_brand {
+    display: flex;
+    align-items: center;
+}
+
+.nav_toggle {
+    display: none;
 }
 
 .logo {
@@ -176,12 +191,11 @@ nav {
 
 }
 
+
 .navitems {
 
     display: flex;
     justify-content: flex-end;
-    align-items: flex-end;
-
 
 }
 
@@ -189,23 +203,35 @@ nav {
 .navicons {
     display: flex;
     justify-content: flex-end;
-    align-items: flex-end;
+
 }
 
 .navlinks li a {
-    padding-left: 99px;
+    margin-left: 99px;
+    /* padding-left: 99px; */
     color: var(--lightBlack);
     font-size: 18px;
     text-transform: uppercase;
 }
-.navitems .navlinks .font_violet{
+
+.navitems .navlinks .active {
     color: var(--violet);
 }
-.navicons li a {
-    padding-left: 40px;
-    color: var(--lightBlack);
-    
+
+.navitems .navlinks li a:hover {
+    background-color: coral;
 }
+
+.navicons li a {
+    margin-right: 40px;
+    color: var(--lightBlack);
+
+}
+
+.navicons li a:hover {
+    background-color: coral;
+}
+
 /* .vector{
     max-width: 20px;
     width: 100%;
@@ -215,26 +241,29 @@ nav {
 
 /* ------ banner ----- */
 .banner {
-    /* height: calc(100vh - 80px); */
+    height: calc(100vh - 80px);
     background-image: url(../images/home/banner-image.png);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     background-blend-mode: multiply;
     padding: 109px 0;
-
+    position: relative;
 }
 
 .banner_text p {
-    color: beige;
+    margin-top:40px;
+    color: rgb(207, 207, 203);
 
 }
-
 .banner_content {
     max-width: 659px;
     width: 100%;
 }
 
+.banner_content .common_button1{
+    margin-bottom: 50px;
+}
 
 
 /* -------- popular ---------- */
@@ -290,11 +319,13 @@ nav {
     background-size: cover;
 }
 
-.discount_logo {
+.discout_img img {
     max-width: 344px;
     width: 100%;
     padding-left: 171px;
+    height: 475px;
 }
+
 
 .discount_text_part {
     max-width: 429px;
@@ -435,6 +466,10 @@ h4 {
     margin-bottom: 5px;
 }
 
+.customer_cardtext {
+    border: 2px solid grey;
+}
+
 .review_text p {
     font-size: 16px;
     line-height: 1.5;
@@ -442,6 +477,10 @@ h4 {
     text-transform: capitalize;
     padding-left: 10px;
     margin-top: 5px;
+}
+
+.customer_card:hover {
+    box-shadow: 4px 4px 4px 4px coral;
 }
 
 /* -------- service --------- */
@@ -481,6 +520,10 @@ h3 {
 /* --------- footer ------- */
 .footer {
     background-color: var(--black);
+    background-image: url("../images/home/footer_logo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
 .footer_heading {
@@ -532,7 +575,7 @@ h3 {
     color: var(--white);
     line-height: 1.5;
     font-size: 18px;
-   
+
 }
 
 .footer_details {
@@ -542,13 +585,14 @@ h3 {
 
     font-size: 18px;
 }
-.contact{
-line-height: 1.5;
+
+.contact {
+    line-height: 1.5;
 }
 
 .contact li {
     color: var(--white);
-    
+
     font-size: 18px;
 }
 
@@ -585,24 +629,174 @@ input[type="submit"] {
 
 .menu,
 .share,
-.newseller{
+.newseller {
     border-right: 1px solid var(--white);
-    
+
 }
-.menu{
+
+.menu {
     max-width: 147px;
     width: 100%;
 }
-.share{
+
+.share {
     max-width: 124hug;
     width: 100%;
 }
-.newseller{
+
+.newseller {
     max-width: 285px;
     width: 100%;
-   
+
 }
-.conatct{
+
+.conatct {
     max-width: 244px;
     width: 100%;
+}
+
+/* ----------- responsive ----------------- */
+@media screen and (max-width=1199px) {
+    .col-xl-50 {
+        width: 50%;
+    }
+
+    .col-xl-33 {
+        width: 33.33%;
+    }
+
+    /* .banner_content{
+        font-size:20px;
+    } */
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav_brand {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav_toggle {
+        display: block;
+    }
+
+    .navicons {
+        flex-direction: column;
+    }
+
+    .navlinks li {
+        margin-left: 0;
+    }
+}
+
+@media screen and (max-width=991px) {
+    .col-lg-30 {
+        width: 30%;
+    }
+
+    .col-lg-70 {
+        width: 70%;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav_brand {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav_toggle {
+        display: block;
+    }
+
+    .navicons {
+        flex-direction: column;
+    }
+
+    .navlinks li {
+        margin-left: 0;
+    }
+}
+
+@media screen and (max-width=776px) {
+    .col-md-100 {
+        width: 100%;
+    }
+
+    .col-md-50 {
+        width: 50%;
+    }
+
+    .col-md-33 {
+        width: 33.33%;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav_brand {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav_toggle {
+        display: block;
+    }
+
+    .navicons {
+        flex-direction: column;
+    }
+
+    .navlinks li {
+        margin-left: 0;
+    }
+
+    .banner_text h1 {
+        font-size: 20px;
+    }
+}
+
+
+@media screen and (max-width:575px) {
+    .col-s-100 {
+        width: 100%;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav_brand {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav_toggle {
+        display: block;
+    }
+
+    .navlinks {
+        flex-direction: column;
+        /* display: none; */
+    }
+
+    .navicons {
+        flex-direction: column;
+    }
+
+    .navlinks li {
+        margin-left: 0;
+    }
+
+    .banner_text h1 {
+        font-size: 10px;
+    }
 }
